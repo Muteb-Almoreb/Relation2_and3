@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -53,6 +54,16 @@ public class TeacherService {
 
         teacherRepository.delete(teacher);
         }
+
+
+    public Teacher getTeacherById(Integer id) {
+        Teacher teacher = teacherRepository.findTeacherById(id);
+        if (teacher == null) {
+            throw new ApiException("Teacher not found");
+        }
+        return teacher;
+    }
+
 
 
 }

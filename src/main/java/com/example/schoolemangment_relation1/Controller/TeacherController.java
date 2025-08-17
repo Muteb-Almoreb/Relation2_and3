@@ -43,4 +43,10 @@ public class TeacherController {
         return ResponseEntity.ok().body(new ApiResponse("The Teacher is deleted successfully"));
     }
 
+    @GetMapping("/get/{id}")
+    public ResponseEntity<?> getTeacherById(@PathVariable Integer id) {
+        return ResponseEntity.ok(teacherService.getTeacherById(id));
+    }
+
+
 }
